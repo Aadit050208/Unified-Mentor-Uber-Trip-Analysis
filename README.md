@@ -171,12 +171,6 @@ python backend/app.py
 - Scalable architecture
 - Comprehensive documentation
 
-## 📄 License
 
-This project is for educational and demonstration purposes.
-
----
-
-Built with ❤️ using Python, Flask, scikit-learn, and Chart.js
 
 
