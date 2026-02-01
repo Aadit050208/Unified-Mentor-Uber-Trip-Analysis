@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Trip Demand Prediction Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🚕 Uber Trip Demand Analytics</h1>
+                <p class="subtitle">AI-Powered Demand Prediction & Interactive Analytics</p>
+                <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Prediction Panel -->
+            <div class="card prediction-panel">
+                <h2>📊 Real-Time Demand Prediction</h2>
+                
+                <!-- Sample Data Section -->
+                <div class="sample-data-section">
+                    <button type="button" class="btn-secondary" id="loadSampleBtn">📋 Load Sample Test Data</button>
+                    <div id="sampleDataInfo" class="sample-info hidden"></div>
+                </div>
+                
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-group">
+                        <label for="baseNumber">Uber Base Number</label>
+                        <select id="baseNumber" required>
+                            <option value="">Loading bases...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="activeVehicles">Active Vehicles</label>
+                        <input type="number" id="activeVehicles" min="0" value="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dateInput">Date</label>
+                        <input type="date" id="dateInput" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Predict Demand</button>
+                </form>
+                <div id="predictionResult" class="prediction-result hidden">
+                    <div class="result-card">
+                        <div class="result-label">Predicted Trips</div>
+                        <div class="result-value" id="predictedValue">-</div>
+                        <div class="confidence-badge" id="confidenceBadge">
+                            Confidence: <span id="confidenceValue">-</span>%
+                        </div>
+                        <div id="actualTripsInfo" class="actual-trips-info hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prediction Insights Panel -->
+            <div class="card insights-panel">
+                <h2>💡 Prediction Insights</h2>
+                <div id="insightsContainer" class="insights-container">
+                    <div class="insight-item">
+                        <div class="insight-icon">📊</div>
+                        <div class="insight-content">
+                            <div class="insight-title">Demand Pattern</div>
+                            <div class="insight-text" id="demandPattern">Analyzing...</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon">🚗</div>
+                        <div class="insight-content">
+                            <div class="insight-title">Vehicle Utilization</div>
+                            <div class="insight-text" id="vehicleUtilization">-</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon">📈</div>
+                        <div class="insight-content">
+                            <div class="insight-title">Trend Analysis</div>
+                            <div class="insight-text" id="trendAnalysis">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Trends Chart -->
+            <div class="card chart-card">
+                <h2>📈 Daily Trip Trends</h2>
+                <canvas id="dailyTrendsChart"></canvas>
+            </div>
+
+            <!-- Weekday Demand Chart -->
+            <div class="card chart-card">
+                <h2>📅 Weekday Demand Patterns</h2>
+                <canvas id="weekdayChart"></canvas>
+            </div>
+
+            <!-- Base Comparison Chart -->
+            <div class="card chart-card">
+                <h2>🏢 Base-Wise Comparison</h2>
+                <canvas id="baseChart"></canvas>
+            </div>
+
+            <!-- Trips vs Vehicles Chart -->
+            <div class="card chart-card">
+                <h2>🚗 Trips vs Active Vehicles</h2>
+                <canvas id="tripsVehiclesChart"></canvas>
+            </div>
+
+            <!-- Data Transparency Section -->
+            <div class="card info-panel">
+                <h2>ℹ️ Model Information</h2>
+                <div class="info-content">
+                    <h3>Dataset Features</h3>
+                    <ul>
+                        <li><strong>dispatching_base_number:</strong> Uber base code (categorical)</li>
+                        <li><strong>date:</strong> Trip date (datetime)</li>
+                        <li><strong>active_vehicles:</strong> Number of active vehicles (integer)</li>
+                        <li><strong>trips:</strong> Target variable - number of trips (integer)</li>
+                        <li><strong>year, month, day:</strong> Temporal features</li>
+                        <li><strong>weekday:</strong> Day of week (categorical)</li>
+                    </ul>
+                    <h3>Model Algorithm</h3>
+                    <p><strong>Gradient Boosting Regressor</strong> - A powerful ensemble method that:</p>
+                    <ul>
+                        <li>Captures non-linear demand patterns</li>
+                        <li>Handles complex feature interactions</li>
+                        <li>Provides high prediction accuracy</li>
+                        <li>Optimized for time-series demand forecasting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
